@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Test": {
+      "title": "MCQ Test",
+      "description": "A test containing multiple choice questions.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "The title of the test." },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": { "type": "string" },
+              "options": { "type": "array", "items": { "type": "string" } },
+              "correctAnswer": { "type": "integer", "description": "Index of the correct option (0-3)" }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "questions", "createdAt"]
+    },
+    "Response": {
+      "title": "Student Response",
+      "description": "A student's attempt at a test.",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string" },
+        "testTitle": { "type": "string" },
+        "sucId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "group": { "type": "string" },
+        "year": { "type": "string" },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["testId", "sucId", "studentName", "score", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/tests/{testId}": {
+      "schema": "Test",
+      "description": "Collection of available MCQ tests."
+    },
+    "/responses/{responseId}": {
+      "schema": "Response",
+      "description": "Collection of student test responses."
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Excel MCQ Test Portal",
+  "description": "A platform to conduct MCQ tests based on Excel uploads, with student registration and response tracking.",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && 
+        (request.auth.token.email == "urbabu@aditya.ac.in" && request.auth.token.email_verified == true);
+    }
+
+    // Tests collection
+    match /tests/{testId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // Responses collection
+    match /responses/{responseId} {
+      // Students can read their own responses, admins can read all
+      allow read: if isAuthenticated() && (request.auth.uid == resource.data.uid || isAdmin());
+      
+      // Students can create their own responses
+      allow create: if isAuthenticated() && 
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.keys().hasAll(['testId', 'sucId', 'studentName', 'score', 'timestamp', 'uid']);
+        
+      allow update, delete: if isAdmin();
+    }
+  }
+}
